@@ -1,0 +1,19 @@
+# WP2 Open Healthcare Dataset Explorer, alone on Nectar VM "wp2".
+#
+# HTTPS: once a DNS A record points at this VM, replace ":80" on the site
+# address line below with the hostname (for example explorer.<zone>.cloud.edu.au)
+# and run `docker compose restart caddy`. Caddy then obtains a Let's Encrypt
+# certificate and redirects HTTP to HTTPS by itself.
+
+:80 {
+	# The DQD reports are large HTML files that compress heavily.
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	reverse_proxy explorer:8765
+}

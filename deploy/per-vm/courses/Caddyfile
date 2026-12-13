@@ -1,0 +1,19 @@
+# WP6.4 Course Finder, alone on Nectar VM "wp6".
+#
+# HTTPS: once a DNS A record points at this VM, replace ":80" on the site
+# address line below with the hostname (for example courses.<zone>.cloud.edu.au)
+# and run `docker compose restart caddy`. Caddy then obtains a Let's Encrypt
+# certificate and redirects HTTP to HTTPS by itself.
+
+:80 {
+	# The course dashboards are about 3 MB of HTML each and compress heavily.
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	reverse_proxy courses:8080
+}
